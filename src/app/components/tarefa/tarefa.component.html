@@ -1,0 +1,7 @@
+<span [style.textDecoration]="tarefa.concluida ? 'line-through' : 'none'">
+  {{ tarefa.titulo }}
+</span>
+<button (click)="toggleConcluida()">
+  {{ tarefa.concluida ? 'Desfazer' : 'Concluir' }}
+</button>
+<button (click)="removerTarefa()">Remover</button>

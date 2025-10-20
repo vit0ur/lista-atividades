@@ -1,0 +1,16 @@
+<h2>Lista de Tarefas</h2>
+
+<input [(ngModel)]="tituloNovaTarefa" placeholder="Nova tarefa" />
+<button (click)="adicionarTarefa()">Adicionar</button>
+
+<p>Tarefas pendentes: {{ tarefasPendentes() }}</p>
+
+<ul>
+  <li *ngFor="let tarefa of tarefas()">
+    <app-tarefa
+      [tarefa]="tarefa"
+      (concluida)="marcarComoConcluida($event)"
+      (remover)="removerTarefa($event)"
+    ></app-tarefa>
+  </li>
+</ul>
